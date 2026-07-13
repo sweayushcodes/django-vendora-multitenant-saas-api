@@ -1,0 +1,46 @@
+[project]
+name = "django-vendora-multitenant-saas-api"
+version = "0.1.0"
+description = "A Multitenant SaaS Ecommerce Backend API built with Django & Django Rest Framework"
+readme = "README.md"
+requires-python = ">=3.14"
+
+# 1. Production Dependencies (Your Base Requirements)
+dependencies = [
+    "django>=5.0",
+    "djangorestframework>=3.14.0",
+    "psycopg2-binary>=2.9.9",
+    "django-cors-headers>=4.3.0",
+    "drf-spectacular>=0.30.0",
+    "django-tenants>=3.10.2",
+    "djangorestframework-simplejwt>=5.5.1",
+    "django-environ>=0.14.0",
+    "whitenoise>=6.12.0",
+    "gunicorn>=26.0.0",
+    "black>=26.5.1",
+]
+
+# 2. Development & Testing Dependencies
+[dependency-groups]
+dev = [
+    "ruff>=0.1.0",
+    "pytest>=7.4.0",
+    "pytest-django>=4.5.2",
+    "coverage>=7.3.0",
+    "django-debug-toolbar>=4.2.0",
+    "djangorestframework-stubs>=3.17.0",
+]
+
+# 3. Ruff Linter & Formatter Settings
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "S", "UP"]
+ignore = []
+
+# 4. Pytest Configuration
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "core.settings" # Change 'core' to your Django project name
+python_files = ["tests.py", "test_*.py", "*_tests.py"]
